@@ -3,72 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vone Live Full Prototype</title>
+  <title>Live App UI - Reference Prototype</title>
   <style>
     :root {
-      --bg: #090b12;
-      --card: #131826;
-      --card2: #1a2134;
-      --border: rgba(255,255,255,0.1);
-      --accent: #ff2e63;
-      --accent2: #08d9d6;
-      --gold: #ffbe2e;
-      --text: #f5f7fc;
-      --muted: #98a2b8;
+      --bg: #fbf5ec;
+      --surface: #ffffff;
+      --soft: #f3ece2;
+      --ink: #22201d;
+      --muted: #7c756c;
+      --gold: #e9a32e;
+      --gold-deep: #c97d12;
+      --rose: #f16d8a;
+      --line: rgba(34, 32, 29, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1d243b, var(--bg) 60%);
-      color: var(--text);
+      background: #171614;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 8px;
+      color: var(--ink);
     }
-    .phone {
+    .device {
       width: 100%;
-      max-width: 440px;
-      height: 92vh;
-      max-height: 860px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 26px;
+      max-width: 430px;
+      height: 94vh;
+      max-height: 880px;
+      background: radial-gradient(circle at top, #fffaf2, var(--bg) 55%);
+      border-radius: 28px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
       position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
-    /* Auth Screen */
-    .auth {
+    .auth-gate {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, #161c30, #090b12);
-      z-index: 20;
+      background: var(--bg);
+      z-index: 30;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       padding: 24px;
     }
-    .auth.hidden { display: none; }
-    .logo { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
-    .logo span { color: var(--accent); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+    .auth-gate.hidden { display: none; }
+    .auth-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 13px;
@@ -76,170 +72,273 @@
     }
     button {
       border: none;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 999px;
+      padding: 10px 14px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      color: #fff;
-      background: var(--card2);
     }
-    button.primary { background: var(--accent); }
-    button.google { background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    button.teal { background: #0d9488; }
-    button.ghost { background: rgba(255,255,255,0.08); }
+    .btn-gold { background: linear-gradient(135deg, #f6be4b, var(--gold-deep)); color: #fff; }
+    .btn-google { background: #fff; color: #111; border: 1px solid #ddd; }
+    .btn-soft { background: var(--soft); color: var(--ink); }
 
-    /* Header */
-    .header {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+    /* Top Bar */
+    .top-bar {
+      padding: 12px 14px 8px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      background: rgba(13,17,28,0.92);
+      gap: 8px;
     }
-    .pill {
-      background: rgba(255,255,255,0.08);
-      padding: 5px 10px;
+    .top-tabs { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+    .top-tabs span { color: var(--muted); cursor: pointer; position: relative; font-weight: 600; }
+    .top-tabs span.active { color: var(--ink); font-size: 18px; font-weight: 800; }
+    .top-tabs span.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--ink);
+    }
+    .region { font-size: 12px; color: var(--muted); background: var(--surface); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); }
+
+    .search-wrap { padding: 0 14px 8px; }
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 12px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
     }
+    .search-box input { background: transparent; border: none; padding: 0; font-size: 13px; }
 
-    /* Main Content */
-    .content {
+    .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 0 14px 84px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .tab { display: none; flex-direction: column; gap: 12px; }
-    .tab.active { display: flex; }
+    .page { display: none; flex-direction: column; gap: 12px; }
+    .page.active { display: flex; }
 
-    /* Live Stage */
-    .stage {
-      position: relative;
-      height: 300px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #05060a;
-      border: 1px solid var(--border);
+    .banner-slot {
+      height: 82px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ece8e3, #f6f2ec);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
     }
-    video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    .stage-overlay {
-      position: absolute;
-      inset: 0;
+
+    /* Grids for Live & Party */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile {
+      position: relative;
+      height: 185px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f2efea, #dfdbd5);
+      overflow: hidden;
+      border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 10px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 35%, rgba(0,0,0,0.65));
-    }
-    .chat-box {
-      max-height: 150px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .msg {
-      background: rgba(0,0,0,0.65);
-      padding: 5px 9px;
-      border-radius: 10px;
-      font-size: 12px;
-      width: fit-content;
-      max-width: 92%;
-    }
-    .msg strong { color: var(--accent2); margin-right: 5px; }
-
-    /* Party Seats */
-    .seats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .seat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      font-size: 11px;
+      padding: 8px;
       cursor: pointer;
     }
-    .seat.taken { border-color: var(--accent2); background: rgba(8,217,214,0.12); }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      margin: 0 auto 6px;
-      display: grid; place-items: center;
-      background: var(--card2); font-size: 18px;
-      overflow: hidden;
+    .tile-top { display: flex; justify-content: space-between; align-items: center; }
+    .tag {
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .tile-center {
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.65);
+      font-size: 20px;
+    }
+    .tile-bottom {
+      background: linear-gradient(transparent, rgba(0,0,0,0.58));
+      margin: -8px;
+      padding: 18px 8px 8px;
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .seats-mini { display: flex; gap: 2px; }
+    .seats-mini i {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(255,255,255,0.85); color: #333;
+      font-style: normal; font-size: 9px; display: grid; place-items: center;
     }
 
-    /* Posts / Past */
-    .post-item {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .fab {
+      position: fixed;
+      bottom: 74px;
+      right: max(18px, calc(50% - 196px));
+      background: linear-gradient(135deg, #f7c552, var(--gold-deep));
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(201,125,18,0.35);
+      z-index: 15;
+    }
+
+    /* Square */
+    .chips { display: flex; gap: 14px; padding: 2px 4px; font-size: 13px; color: var(--muted); overflow-x: auto; }
+    .chips .active { color: var(--ink); font-weight: 800; border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+    .promo-card {
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .feed-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-    .subtabs { display: flex; gap: 6px; }
-    .subtabs button { flex: 1; padding: 8px; font-size: 12px; }
-    .subtabs button.active { background: var(--accent); }
+    .feed-head { display: flex; align-items: center; gap: 10px; }
+    .circle-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--soft); display: grid; place-items: center;
+      overflow: hidden; font-weight: 700;
+    }
+    .circle-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .media-blank {
+      height: 150px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px dashed var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Message */
+    .msg-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .msg-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff; font-size: 18px;
+    }
+    .badge-off { background: #e0f2fe; color: #0369a1; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
 
     /* Me */
-    .profile-top { display: flex; gap: 12px; align-items: center; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .stat { background: var(--card2); padding: 10px; border-radius: 12px; font-size: 12px; }
-    .stat strong { display: block; font-size: 16px; color: var(--gold); }
+    .me-head { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 6px; }
+    .me-avatar {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: var(--surface); border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      overflow: hidden; display: grid; place-items: center; font-size: 28px;
+    }
+    .me-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .visitors-bar {
+      background: linear-gradient(90deg, #fae5c3, #f6d5a3);
+      border-radius: 12px; padding: 9px 12px;
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 700;
+    }
+    .counts-row {
+      background: var(--surface); border-radius: 14px; padding: 12px 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+      border: 1px solid var(--line);
+    }
+    .counts-row strong { display: block; font-size: 17px; }
+    .counts-row span { font-size: 12px; color: var(--muted); }
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wallet-card {
+      border-radius: 14px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .wallet-coins { background: #fff4dc; }
+    .wallet-points { background: #ffe8e6; }
+    .mini-pill { background: #fff; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .vip-strip {
+      background: linear-gradient(90deg, #3b2f1e, #665032);
+      color: #fde6b8; border-radius: 14px; padding: 11px 14px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700;
+    }
+    .menu-grid {
+      background: var(--surface); border-radius: 16px; padding: 14px 8px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; text-align: center;
+      border: 1px solid var(--line);
+    }
+    .menu-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; cursor: pointer; }
+    .menu-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 18px; }
+    .family-banner {
+      background: linear-gradient(90deg, #ede9fe, #fce7f3);
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    }
 
     /* Bottom Nav */
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--border);
-      background: #0d111c;
-      padding: 6px 4px;
-      gap: 2px;
+    .bottom-nav {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 62px; background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      z-index: 20;
     }
-    .nav button {
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 2px;
-      font-size: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+    .nav-btn {
+      background: transparent; border-radius: 0; padding: 6px 0;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 10px;
     }
-    .nav button.active { color: #fff; background: rgba(255,46,99,0.18); }
+    .nav-btn.active { color: var(--gold-deep); }
+    .nav-ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; }
+    .nav-btn.active .nav-ico { background: #fff2d6; }
 
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 380px; background: var(--surface);
+      border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    video { width: 100%; height: 210px; border-radius: 14px; background: #111; object-fit: cover; transform: scaleX(-1); }
     .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 50;
-      display: none;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #222; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; display: none; z-index: 80;
     }
     .toast.show { display: block; }
   </style>
@@ -247,164 +346,186 @@
 <body>
   <div class="toast" id="toast"></div>
 
-  <div class="phone">
-    <!-- 1. GOOGLE / ACCOUNT AUTH -->
-    <div class="auth" id="authScreen">
-      <div class="logo">Vone<span>Live</span></div>
-      <div style="color:var(--muted);font-size:13px;">በGoogle አካውንት ወይም በፍጥነት መታወቂያ ይግቡ</div>
-
-      <div class="card">
-        <button class="google" onclick="loginGoogle()">
-          <span>G</span> በGoogle አካውንት ግባ
-        </button>
-        <input id="authName" placeholder="ስም (ለምሳሌ፡ ምህረት)" />
-        <input id="authEmail" placeholder="Gmail / Email (optional)" />
-        <button class="primary" onclick="loginManual()">አካውንት ክፈት / ግባ</button>
+  <div class="device">
+    <!-- Auth Gate -->
+    <div class="auth-gate" id="authGate">
+      <div class="auth-box">
+        <h2 style="font-size:22px;">Live App</h2>
+        <p style="font-size:12px;color:var(--muted);">በGoogle አካውንት ወይም በፍጥነት መታወቂያ ይግቡ</p>
+        <button class="btn-google" onclick="loginGoogle()">G በGoogle አካውንት ግባ</button>
+        <input id="inputName" placeholder="ስም (ለምሳሌ፡ Host)" />
+        <input id="inputId" placeholder="ID (ለምሳሌ፡ 84511842)" value="84511842" />
+        <button class="btn-gold" onclick="loginQuick()">ግባ</button>
       </div>
     </div>
 
-    <!-- TOP BAR -->
-    <div class="header">
-      <div>
-        <strong id="hdrTitle">Live</strong>
-        <div style="font-size:11px;color:var(--muted);" id="hdrSub">ID: 84511842</div>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <div class="pill">🪙 <span id="coinCount">1000</span></div>
-        <div class="pill">💎 <span id="diamondCount">0</span></div>
-      </div>
-    </div>
-
-    <!-- CONTENT -->
-    <div class="content">
-      <!-- LIVE TAB -->
-      <section class="tab active" id="tab-live">
-        <div class="stage">
-          <video id="liveCam" autoplay playsinline muted></video>
-          <div class="stage-overlay">
-            <div style="display:flex;justify-content:space-between;">
-              <span class="pill" id="liveBadge">● OFFLINE</span>
-              <span class="pill">👁️ <span id="viewers">12</span></span>
-            </div>
-            <div class="chat-box" id="liveChat"></div>
+    <!-- Scrollable Pages -->
+    <div class="scroll-area" id="scrollArea">
+      <!-- 1. LIVE / EXPLORE -->
+      <section class="page active" id="page-live">
+        <div class="top-bar" style="padding-left:0;padding-right:0;">
+          <div class="top-tabs">
+            <span onclick="filterFeed('Following', this)">Following</span>
+            <span class="active" onclick="filterFeed('Explore', this)">Explore</span>
+            <span onclick="filterFeed('For You', this)">For You</span>
           </div>
+          <div class="region">🌐 Global ▾</div>
         </div>
-
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="primary" id="btnLive" onclick="toggleLive()">Go Live</button>
-          <button onclick="sendGift('🌹 ጽጌረዳ', 50)">🌹 50</button>
-          <button onclick="sendGift('💎 አልማዝ', 200)">💎 200</button>
-          <button onclick="sendGift('👑 ዘውድ', 500)">👑 500</button>
-          <button onclick="sendLike()">❤️ +1</button>
+        <div class="search-wrap" style="padding:0;">
+          <div class="search-box">🔍 <input id="searchLive" placeholder="Nickname or ID number" oninput="renderLiveGrid()" /></div>
         </div>
-
-        <div style="display:flex;gap:6px;">
-          <input id="liveMsg" placeholder="በቀጥታ ቻት ይጻፉ..." onkeydown="if(event.key==='Enter')sendLiveChat()" />
-          <button class="teal" onclick="sendLiveChat()">ላክ</button>
-        </div>
+        <div class="banner-slot">Banner Slot</div>
+        <div class="grid-2" id="liveGrid"></div>
       </section>
 
-      <!-- PARTY TAB -->
-      <section class="tab" id="tab-party">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>🎙️ የድምጽ ፓርቲ ክፍል (8 Seats)</strong>
-            <button class="teal" onclick="togglePartyMic()">🎤 Mic</button>
+      <!-- 2. PARTY -->
+      <section class="page" id="page-party">
+        <div class="top-bar" style="padding-left:0;padding-right:0;">
+          <div class="top-tabs">
+            <span onclick="filterParty('Following', this)">Following</span>
+            <span class="active" onclick="filterParty('Party', this)">Party</span>
           </div>
-          <div style="font-size:12px;color:var(--muted);">ወንበር ለመያዝ ወይም ለመልቀቅ ይጫኑ</div>
-          <div class="seats" id="seatsGrid"></div>
+          <div class="region">🌐 Global ▾</div>
         </div>
-
-        <div class="card">
-          <strong>የፓርቲ ቻት</strong>
-          <div class="chat-box" id="partyChat" style="max-height:140px;"></div>
-          <div style="display:flex;gap:6px;">
-            <input id="partyInput" placeholder="በፓርቲ ክፍል ይጻፉ..." onkeydown="if(event.key==='Enter')sendPartyChat()" />
-            <button class="primary" onclick="sendPartyChat()">ላክ</button>
-          </div>
+        <div class="search-wrap" style="padding:0;">
+          <div class="search-box">🔍 <input id="searchParty" placeholder="ID number or nickname" oninput="renderPartyGrid()" /></div>
         </div>
+        <div class="banner-slot">Party Banner Slot</div>
+        <div class="grid-2" id="partyGrid"></div>
       </section>
 
-      <!-- POST / PAST TAB -->
-      <section class="tab" id="tab-post">
-        <div class="subtabs">
-          <button class="active" id="sub-feed-btn" onclick="switchSubTab('feed')">Posts (ልጥፎች)</button>
-          <button id="sub-past-btn" onclick="switchSubTab('past')">Past (ያለፉ ስርጭቶች)</button>
-        </div>
-
-        <div id="sub-feed">
-          <div class="card">
-            <strong>አዲስ ልጥፍ (Create Post)</strong>
-            <textarea id="postText" rows="2" placeholder="ስለ ስርጭትህ ወይም ሀሳብህ ጻፍ..."></textarea>
-            <button class="primary" onclick="createPost()">ልጥፍ አስቀምጥ</button>
+      <!-- 3. SQUARE -->
+      <section class="page" id="page-square">
+        <div class="top-bar" style="padding-left:0;padding-right:0;">
+          <div class="top-tabs">
+            <span>Following</span>
+            <span class="active">Square</span>
           </div>
-          <div id="postsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <button class="btn-soft" onclick="openPostModal()">📷</button>
         </div>
-
-        <div id="sub-past" style="display:none;">
-          <div id="pastList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="promo-card">
+          <div>
+            <strong>Event Rewards</strong>
+            <div style="font-size:11px;opacity:.92;">01/01/2027 - 15/01/2027 (UTC+8)</div>
+          </div>
+          <span class="mini-pill">Join</span>
         </div>
+        <div class="chips">
+          <span class="active">All</span>
+          <span>Announcement</span>
+          <span>Rare ID</span>
+        </div>
+        <div id="squareList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </section>
 
-      <!-- CREATE / QUICK ACTION TAB -->
-      <section class="tab" id="tab-create">
-        <div class="card">
-          <strong>ፈጣን መጀመሪያ</strong>
-          <button class="primary" onclick="switchTab('live'); toggleLive();">🎥 አሁኑኑ Live ጀምር</button>
-          <button class="teal" onclick="switchTab('party');">🎉 የድምጽ ፓርቲ ክፈት</button>
-          <button class="ghost" onclick="copyInvite()">🔗 የግብዣ ሊንክ ቅዳ (invite-vone.com)</button>
-        </div>
-      </section>
-
-      <!-- ME TAB -->
-      <section class="tab" id="tab-me">
-        <div class="card">
-          <div class="profile-top">
-            <div class="avatar" id="meAvatar" style="width:56px;height:56px;font-size:24px;">👤</div>
-            <div>
-              <strong id="meName">ተጠቃሚ</strong>
-              <div style="font-size:12px;color:var(--muted);" id="meEmail">google@example.com</div>
-              <div style="font-size:12px;color:var(--accent2);" id="meId">ID: 84511842</div>
-            </div>
-          </div>
-          <div class="stats">
-            <div class="stat"><strong id="statFollowers">0</strong>Followers</div>
-            <div class="stat"><strong id="statFollowing">0</strong>Following</div>
-            <div class="stat"><strong id="statPast">0</strong>Past Lives</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <strong>Wallet & Agency</strong>
+      <!-- 4. MESSAGE -->
+      <section class="page" id="page-message">
+        <div class="top-bar" style="padding-left:0;padding-right:0;">
+          <strong style="font-size:20px;">Message</strong>
           <div style="display:flex;gap:8px;">
-            <button class="teal" style="flex:1" onclick="topUpCoins()">+500 Demo Coins</button>
-            <button class="ghost" style="flex:1" onclick="convertDiamonds()">Diamonds → Coins</button>
+            <button class="btn-soft" onclick="addSampleMsg()">＋</button>
+            <button class="btn-soft" onclick="toast('Search ready')">🔍</button>
           </div>
-          <input id="agoraAppId" placeholder="Agora App ID (optional)" />
-          <button class="ghost" onclick="saveSettings()">መቼት አስቀምጥ</button>
-          <button class="primary" onclick="logout()">ውጣ (Switch Google Account)</button>
+        </div>
+        <div class="chips" id="msgChips">
+          <span class="active" onclick="setMsgFilter('All', this)">All</span>
+          <span onclick="setMsgFilter('Official', this)">Official</span>
+          <span onclick="setMsgFilter('Unread', this)">Unread</span>
+          <span onclick="setMsgFilter('Group Chat', this)">Group Chat</span>
+          <span onclick="setMsgFilter('Online', this)">Online</span>
+        </div>
+        <div id="msgList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+
+      <!-- 5. ME -->
+      <section class="page" id="page-me">
+        <div class="me-head">
+          <div class="me-avatar" id="meAvatar">👤</div>
+          <strong id="meName" style="font-size:18px;">User</strong>
+          <div style="font-size:12px;color:var(--muted);" id="meId">ID: 84511842</div>
+        </div>
+        <div class="visitors-bar" onclick="toast('Visitors list')">
+          <span>Visitors</span><span>›</span>
+        </div>
+        <div class="counts-row">
+          <div><strong id="cFriends">0</strong><span>Friends</span></div>
+          <div><strong id="cFollowing">0</strong><span>Following</span></div>
+          <div><strong id="cFollowers">0</strong><span>Followers</span></div>
+        </div>
+        <div class="wallet-grid">
+          <div class="wallet-card wallet-coins">
+            <div><div style="font-size:11px;color:var(--muted);">Coins</div><strong id="coinVal">0</strong></div>
+            <span class="mini-pill" onclick="topUpCoins()">Top-up</span>
+          </div>
+          <div class="wallet-card wallet-points">
+            <div><div style="font-size:11px;color:var(--muted);">Points</div><strong id="pointVal">90,000</strong></div>
+            <span class="mini-pill" onclick="withdrawPoints()">withdraw</span>
+          </div>
+        </div>
+        <div class="vip-strip" onclick="toast('VIP Privileges')">
+          <span>👑 Get VIP & Enjoy Privileges</span><span>View ›</span>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item" onclick="toast('Reward')"><div class="menu-ico">🎉</div>Reward</div>
+          <div class="menu-item" onclick="toast('Rank')"><div class="menu-ico">🏆</div>Rank</div>
+          <div class="menu-item" onclick="toast('Store')"><div class="menu-ico">🛍️</div>Store</div>
+          <div class="menu-item" onclick="toast('Authentication')"><div class="menu-ico">🛡️</div>Auth</div>
+          <div class="menu-item" onclick="toast('Honor Level')"><div class="menu-ico">🎖️</div>Honor</div>
+          <div class="menu-item" onclick="toast('VIP')"><div class="menu-ico">👑</div>VIP</div>
+          <div class="menu-item" onclick="logout()"><div class="menu-ico">🚪</div>Logout</div>
+        </div>
+        <div class="family-banner" onclick="toast('Family room')">
+          <div><strong>Join the Family</strong><div style="font-size:11px;color:var(--muted);">Stand and Fight for Your Family!</div></div>
+          <span>›</span>
         </div>
       </section>
     </div>
 
-    <!-- BOTTOM NAV -->
-    <nav class="nav">
-      <button class="active" data-tab="live" onclick="switchTab('live')">📡<span>Live</span></button>
-      <button data-tab="party" onclick="switchTab('party')">🎙️<span>Party</span></button>
-      <button data-tab="create" onclick="switchTab('create')">➕<span>Create</span></button>
-      <button data-tab="post" onclick="switchTab('post')">🗂️<span>Post/Past</span></button>
-      <button data-tab="me" onclick="switchTab('me')">👤<span>Me</span></button>
+    <!-- Floating Action Button -->
+    <button class="fab" id="fabBtn" onclick="openRoomModal('live')">▶ Start Live</button>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-p="live" onclick="goPage('live')"><div class="nav-ico">🎥</div>Live</button>
+      <button class="nav-btn" data-p="party" onclick="goPage('party')"><div class="nav-ico">🏛️</div>Party</button>
+      <button class="nav-btn" data-p="square" onclick="goPage('square')"><div class="nav-ico">🪐</div>Square</button>
+      <button class="nav-btn" data-p="message" onclick="goPage('message')"><div class="nav-ico">💬</div>Message</button>
+      <button class="nav-btn" data-p="me" onclick="goPage('me')"><div class="nav-ico">👤</div>Me</button>
     </nav>
   </div>
 
-  <!-- Firebase SDK (v10 Compat) -->
+  <!-- Room Modal -->
+  <div class="modal" id="roomModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="roomTitle">Live Room</strong>
+        <button class="btn-soft" onclick="closeRoomModal()">✕</button>
+      </div>
+      <video id="camPreview" autoplay playsinline muted></video>
+      <div id="roomChat" style="max-height:110px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:4px;"></div>
+      <div style="display:flex;gap:6px;">
+        <input id="roomMsg" placeholder="Message..." onkeydown="if(event.key==='Enter')sendRoomMsg()" />
+        <button class="btn-gold" onclick="sendRoomMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Modal -->
+  <div class="modal" id="postModal">
+    <div class="modal-card">
+      <strong>New Square Post</strong>
+      <textarea id="postInput" rows="3" placeholder="Write announcement or post..."></textarea>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-soft" style="flex:1" onclick="closePostModal()">Cancel</button>
+        <button class="btn-gold" style="flex:1" onclick="publishPost()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Firebase Auth SDK (configure firebaseConfig to enable real Google OAuth) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
   <script>
-    // =================================================================
-    // እዚህ ጋር ከFirebase Console -> Project Settings ያገኘኸውን ኮድ ተካ
-    // =================================================================
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -413,330 +534,258 @@
       messagingSenderId: "YOUR_SENDER_ID",
       appId: "YOUR_APP_ID"
     };
-
-    let auth = null;
-    let googleProvider = null;
-
-    const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
-    if (isFirebaseConfigured) {
+    const hasFirebase = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+    let fbAuth = null, fbGoogle = null;
+    if (hasFirebase) {
       firebase.initializeApp(firebaseConfig);
-      auth = firebase.auth();
-      googleProvider = new firebase.auth.GoogleAuthProvider();
+      fbAuth = firebase.auth();
+      fbGoogle = new firebase.auth.GoogleAuthProvider();
     }
 
-    const STORAGE_KEY = 'vone_full_state_v1';
-    const defaultState = {
+    const KEY = "live_ui_clean_v1";
+    const state = JSON.parse(localStorage.getItem(KEY) || "null") || {
       user: null,
-      coins: 1000,
-      diamonds: 0,
-      followers: 128,
-      following: 42,
-      likes: 0,
-      agoraAppId: '',
-      seats: Array(8).fill(null),
-      posts: [
-        { id: 1, author: 'Host', text: 'እንኳን ወደ Vone Live ፕሮቶታይፕ በደህና መጡ!', time: 'ዛሬ', likes: 14 }
+      coins: 0,
+      points: 90000,
+      friends: 0,
+      following: 0,
+      followers: 2,
+      liveRooms: [
+        { id: "101", name: "Room 101", tag: "Make Friends", count: "1.1k", mode: "Explore" },
+        { id: "102", name: "Room 102", tag: "Music", count: "44", mode: "Explore" },
+        { id: "103", name: "Room 103", tag: "New", count: "24", mode: "For You" },
+        { id: "104", name: "Room 104", tag: "Dancing", count: "89", mode: "Following" }
       ],
-      pastLives: [
-        { id: 1, title: 'የሙከራ ቀጥታ ስርጭት #1', duration: '12m', diamonds: 120, date: 'ትላንት' }
+      partyRooms: [
+        { id: "201", name: "Party 201", tag: "Chatting", count: "5.8k", seats: 4 },
+        { id: "202", name: "Party 202", tag: "Chatting", count: "2.3k", seats: 4 },
+        { id: "203", name: "Party 203", tag: "Chatting", count: "837", seats: 4 },
+        { id: "204", name: "Party 204", tag: "Make Friends", count: "1.2k", seats: 4 }
+      ],
+      posts: [
+        { id: 1, author: "Member", badge: "P-18", text: "#Honor Announcement — Rare ID showcase", time: "Now", blankMedia: true }
+      ],
+      messages: [
+        { id: 1, title: "Account Security Center", tag: "Official", body: "Login confirmation notice.", date: "12/14", color: "#ef4444", unread: false },
+        { id: 2, title: "Income Remind", tag: "Official", body: "Invite reward completed.", date: "12/12", color: "#10b981", unread: true },
+        { id: 3, title: "System Message", tag: "Official", body: "Referral invitation recorded.", date: "12/10", color: "#3b82f6", unread: false },
+        { id: 4, title: "Withdrawal Notice", tag: "Official", body: "Withdrawal status update.", date: "12/07", color: "#a855f7", unread: false }
       ]
     };
 
-    let state = loadState();
-    let liveStream = null;
-    let liveStartTime = null;
-    let partyMicOn = false;
+    let activeFeedFilter = "Explore";
+    let activeMsgFilter = "All";
+    let camStream = null;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      render();
     }
 
     function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove('show'), 2200);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    // እውነተኛ Google Sign-In
     async function loginGoogle() {
-      if (!isFirebaseConfigured || !auth) {
-        alert('እባክህ በኮዱ ውስጥ firebaseConfig (YOUR_API_KEY...) የሚለውን በራስህ Firebase መረጃ ተካ!');
-        return;
+      if (!hasFirebase || !fbAuth) {
+        return toast("Add Firebase config to enable real Google OAuth");
       }
       try {
-        const result = await auth.signInWithPopup(googleProvider);
-        const user = result.user;
+        const res = await fbAuth.signInWithPopup(fbGoogle);
         state.user = {
-          name: user.displayName || 'Google User',
-          email: user.email,
-          photo: user.photoURL || '',
-          id: user.uid.slice(0, 8),
-          provider: 'Google'
+          name: res.user.displayName || "User",
+          id: res.user.uid.slice(0, 8),
+          photo: res.user.photoURL || ""
         };
-        saveState();
-        toast('በእውነተኛ Google አካውንት ገብተዋል!');
-      } catch (err) {
-        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
-          auth.signInWithRedirect(googleProvider);
-        } else {
-          alert('Google Login ስህተት: ' + err.message);
-        }
+        save();
+      } catch (e) {
+        toast(e.message);
       }
     }
 
-    function loginManual() {
-      const name = document.getElementById('authName').value.trim() || 'Host';
-      const email = document.getElementById('authEmail').value.trim() || 'local@vone.app';
-      state.user = { name, email, photo: '', id: state.user?.id || '84511842', provider: 'Account' };
-      saveState();
-      toast('አካውንት ተከፍቷል');
+    function loginQuick() {
+      state.user = {
+        name: document.getElementById("inputName").value.trim() || "User",
+        id: document.getElementById("inputId").value.trim() || "84511842",
+        photo: ""
+      };
+      save();
     }
 
     function logout() {
-      if (auth) {
-        auth.signOut().finally(() => {
-          state.user = null;
-          saveState();
-        });
-      } else {
-        state.user = null;
-        saveState();
-      }
+      if (fbAuth) fbAuth.signOut().catch(() => {});
+      state.user = null;
+      save();
     }
 
-    if (auth) {
-      auth.onAuthStateChanged((user) => {
-        if (user) {
-          state.user = {
-            name: user.displayName || 'Google User',
-            email: user.email,
-            photo: user.photoURL || '',
-            id: user.uid.slice(0, 8),
-            provider: 'Google'
-          };
-          saveState();
-        }
-      });
+    function goPage(p) {
+      document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+      document.getElementById("page-" + p).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+      const fab = document.getElementById("fabBtn");
+      if (p === "live") { fab.style.display = "block"; fab.textContent = "▶ Start Live"; fab.onclick = () => openRoomModal("live"); }
+      else if (p === "party") { fab.style.display = "block"; fab.textContent = "▶ PARTY"; fab.onclick = () => openRoomModal("party"); }
+      else { fab.style.display = "none"; }
     }
 
-    function switchTab(name) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      const titles = { live: 'Live', party: 'Party Room', create: 'Create', post: 'Post & Past', me: 'Me' };
-      document.getElementById('hdrTitle').textContent = titles[name] || 'Vone Live';
+    function filterFeed(name, el) {
+      activeFeedFilter = name;
+      el.parentElement.querySelectorAll("span").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      renderLiveGrid();
     }
 
-    function switchSubTab(sub) {
-      document.getElementById('sub-feed').style.display = sub === 'feed' ? 'block' : 'none';
-      document.getElementById('sub-past').style.display = sub === 'past' ? 'block' : 'none';
-      document.getElementById('sub-feed-btn').classList.toggle('active', sub === 'feed');
-      document.getElementById('sub-past-btn').classList.toggle('active', sub === 'past');
+    function filterParty(name, el) {
+      el.parentElement.querySelectorAll("span").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      renderPartyGrid();
     }
 
-    function addChat(boxId, user, text) {
-      const box = document.getElementById(boxId);
-      const d = document.createElement('div');
-      d.className = 'msg';
-      d.innerHTML = `<strong>${user}</strong>${text}`;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
+    function renderLiveGrid() {
+      const q = (document.getElementById("searchLive").value || "").toLowerCase();
+      const list = state.liveRooms.filter(r =>
+        (r.name.toLowerCase().includes(q) || r.id.includes(q))
+      );
+      document.getElementById("liveGrid").innerHTML = list.map(r => `
+        <div class="tile" onclick="openRoomModal('live','${r.name}')">
+          <div class="tile-top"><span class="tag">${r.tag}</span></div>
+          <div class="tile-center">LIVE</div>
+          <div class="tile-bottom"><span>${r.name}</span><span>${r.count}</span></div>
+        </div>
+      `).join("");
     }
 
-    async function toggleLive() {
-      const btn = document.getElementById('btnLive');
-      const badge = document.getElementById('liveBadge');
-      const vid = document.getElementById('liveCam');
-
-      if (!liveStream && btn.textContent !== 'Stop') {
-        try {
-          if (navigator.mediaDevices?.getUserMedia) {
-            liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-            vid.srcObject = liveStream;
-          }
-        } catch {
-          addChat('liveChat', 'System', 'ካሜራ/ማይክሮፎን አልተገኘም — Mock Live ቀጥሏል።');
-        }
-        liveStartTime = Date.now();
-        btn.textContent = 'Stop';
-        badge.textContent = '● LIVE';
-        addChat('liveChat', 'Host', 'ቀጥታ ስርጭት ተጀምሯል!');
-      } else {
-        if (liveStream) {
-          liveStream.getTracks().forEach(t => t.stop());
-          liveStream = null;
-        }
-        vid.srcObject = null;
-        const mins = liveStartTime ? Math.max(1, Math.round((Date.now() - liveStartTime) / 60000)) : 1;
-        state.pastLives.unshift({
-          id: Date.now(),
-          title: (state.user?.name || 'Host') + ' Live',
-          duration: mins + 'm',
-          diamonds: state.diamonds,
-          date: 'አሁን'
-        });
-        liveStartTime = null;
-        btn.textContent = 'Go Live';
-        badge.textContent = '● OFFLINE';
-        addChat('liveChat', 'System', 'ስርጭቱ በPast ታሪክ ተመዝግቧል።');
-        saveState();
-      }
+    function renderPartyGrid() {
+      const q = (document.getElementById("searchParty").value || "").toLowerCase();
+      const list = state.partyRooms.filter(r =>
+        (r.name.toLowerCase().includes(q) || r.id.includes(q))
+      );
+      document.getElementById("partyGrid").innerHTML = list.map(r => `
+        <div class="tile" onclick="openRoomModal('party','${r.name}')">
+          <div class="tile-top"><span class="tag">${r.tag}</span></div>
+          <div class="tile-center">PARTY</div>
+          <div class="tile-bottom">
+            <span class="seats-mini"><i>1</i><i>2</i><i>3</i><i>4</i></span>
+            <span>${r.count}</span>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function sendLiveChat() {
-      const inp = document.getElementById('liveMsg');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      addChat('liveChat', state.user?.name || 'You', txt);
-      inp.value = '';
-    }
-
-    function sendGift(name, cost) {
-      if (state.coins < cost) return toast('ኮይን በቂ አይደለም');
-      state.coins -= cost;
-      state.diamonds += Math.round(cost * 0.6);
-      addChat('liveChat', 'Gift', `${name} ተልኳል (-${cost})`);
-      saveState();
-      toast(`${name} ተልኳል`);
-    }
-
-    function sendLike() {
-      state.likes += 1;
-      document.getElementById('viewers').textContent = Number(document.getElementById('viewers').textContent) + 1;
-      toast(`❤️ Likes: ${state.likes}`);
-    }
-
-    function renderSeats() {
-      const grid = document.getElementById('seatsGrid');
-      grid.innerHTML = '';
-      state.seats.forEach((occupant, i) => {
-        const div = document.createElement('div');
-        div.className = 'seat' + (occupant ? ' taken' : '');
-        div.innerHTML = `<div class="avatar">${occupant ? '🎙️' : '➕'}</div><div>Seat ${i + 1}</div><div style="color:var(--muted)">${occupant || 'ባዶ'}</div>`;
-        div.onclick = () => {
-          const me = state.user?.name || 'You';
-          state.seats[i] = state.seats[i] === me ? null : me;
-          saveState();
-        };
-        grid.appendChild(div);
-      });
-    }
-
-    function togglePartyMic() {
-      partyMicOn = !partyMicOn;
-      toast(partyMicOn ? 'Mic ON' : 'Mic OFF');
-    }
-
-    function sendPartyChat() {
-      const inp = document.getElementById('partyInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      addChat('partyChat', state.user?.name || 'You', txt);
-      inp.value = '';
-    }
-
-    function createPost() {
-      const ta = document.getElementById('postText');
-      const txt = ta.value.trim();
-      if (!txt) return toast('ጽሑፍ ያስገቡ');
-      state.posts.unshift({
-        id: Date.now(),
-        author: state.user?.name || 'You',
-        text: txt,
-        time: 'አሁን',
-        likes: 0
-      });
-      ta.value = '';
-      saveState();
-      toast('ልጥፍ ተቀምጧል');
-    }
-
-    function likePost(id) {
-      const p = state.posts.find(x => x.id === id);
-      if (p) { p.likes += 1; saveState(); }
-    }
-
-    function topUpCoins() {
-      state.coins += 500;
-      saveState();
-      toast('+500 Demo Coins');
-    }
-
-    function convertDiamonds() {
-      if (state.diamonds < 10) return toast('ቢያንስ 10 Diamonds ያስፈልጋል');
-      state.coins += state.diamonds;
-      state.diamonds = 0;
-      saveState();
-      toast('Diamonds ወደ Coins ተቀይረዋል');
-    }
-
-    function saveSettings() {
-      state.agoraAppId = document.getElementById('agoraAppId').value.trim();
-      saveState();
-      toast('መቼት ተቀምጧል');
-    }
-
-    function copyInvite() {
-      const text = `https://invite-vone.com/sYy2Rw My ID:${state.user?.id || '84511842'}`;
-      navigator.clipboard?.writeText(text).catch(() => {});
-      toast('የግብዣ ሊንክ ተቀድቷል');
-    }
-
-    function renderAll() {
-      document.getElementById('authScreen').classList.toggle('hidden', !!state.user);
-      const id = state.user?.id || '84511842';
-      document.getElementById('hdrSub').textContent = `ID: ${id}`;
-      document.getElementById('coinCount').textContent = state.coins;
-      document.getElementById('diamondCount').textContent = state.diamonds;
-
-      const avatarEl = document.getElementById('meAvatar');
-      if (state.user?.photo) {
-        avatarEl.innerHTML = `<img src="${state.user.photo}" alt="profile" />`;
-      } else {
-        avatarEl.textContent = '👤';
-      }
-
-      document.getElementById('meName').textContent = state.user?.name || 'ተጠቃሚ';
-      document.getElementById('meEmail').textContent = state.user?.email || 'user@gmail.com';
-      document.getElementById('meId').textContent = `ID: ${id}`;
-      document.getElementById('statFollowers').textContent = state.followers;
-      document.getElementById('statFollowing').textContent = state.following;
-      document.getElementById('statPast').textContent = state.pastLives.length;
-      document.getElementById('agoraAppId').value = state.agoraAppId || '';
-
-      renderSeats();
-
-      const postsEl = document.getElementById('postsList');
-      postsEl.innerHTML = state.posts.map(p => `
-        <div class="post-item">
-          <div class="meta"><strong>${p.author}</strong><span>${p.time}</span></div>
+    function renderSquare() {
+      document.getElementById("squareList").innerHTML = state.posts.map(p => `
+        <div class="feed-card">
+          <div class="feed-head">
+            <div class="circle-avatar">${p.author[0]}</div>
+            <div><strong>${p.author}</strong> <span class="badge-off">${p.badge}</span></div>
+          </div>
           <div style="font-size:13px;">${p.text}</div>
-          <div><button class="ghost" onclick="likePost(${p.id})">❤️ ${p.likes}</button></div>
+          ${p.blankMedia ? '<div class="media-blank">Media Slot</div>' : ''}
+          <div style="font-size:11px;color:var(--muted);">Translation · ${p.time}</div>
         </div>
-      `).join('');
-
-      const pastEl = document.getElementById('pastList');
-      pastEl.innerHTML = state.pastLives.map(item => `
-        <div class="post-item">
-          <div class="meta"><strong>${item.title}</strong><span>${item.date}</span></div>
-          <div style="font-size:12px;color:var(--muted);">ቆይታ፡ ${item.duration} • 💎 ${item.diamonds}</div>
-        </div>
-      `).join('');
+      `).join("");
     }
 
-    renderAll();
+    function setMsgFilter(f, el) {
+      activeMsgFilter = f;
+      el.parentElement.querySelectorAll("span").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const items = state.messages.filter(m => {
+        if (activeMsgFilter === "Official") return m.tag === "Official";
+        if (activeMsgFilter === "Unread") return m.unread;
+        return true;
+      });
+      document.getElementById("msgList").innerHTML = items.map(m => `
+        <div class="msg-row">
+          <div class="msg-icon" style="background:${m.color}">✉</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;">
+              <strong>${m.title} <span class="badge-off">${m.tag}</span></strong>
+              <span style="font-size:11px;color:var(--muted);">${m.date}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${m.body}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addSampleMsg() {
+      state.messages.unshift({
+        id: Date.now(), title: "System Notice", tag: "Official",
+        body: "New room activity update.", date: "Today", color: "#f59e0b", unread: true
+      });
+      save();
+    }
+
+    function openPostModal() { document.getElementById("postModal").classList.add("open"); }
+    function closePostModal() { document.getElementById("postModal").classList.remove("open"); }
+    function publishPost() {
+      const txt = document.getElementById("postInput").value.trim();
+      if (!txt) return;
+      state.posts.unshift({ id: Date.now(), author: state.user?.name || "User", badge: "VIP", text: txt, time: "Now", blankMedia: false });
+      document.getElementById("postInput").value = "";
+      closePostModal();
+      save();
+    }
+
+    async function openRoomModal(type, title = "My Room") {
+      document.getElementById("roomTitle").textContent = (type === "party" ? "Party: " : "Live: ") + title;
+      document.getElementById("roomModal").classList.add("open");
+      if (type === "live" && navigator.mediaDevices?.getUserMedia) {
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          document.getElementById("camPreview").srcObject = camStream;
+        } catch {}
+      }
+    }
+
+    function closeRoomModal() {
+      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+      document.getElementById("roomModal").classList.remove("open");
+    }
+
+    function sendRoomMsg() {
+      const inp = document.getElementById("roomMsg");
+      const v = inp.value.trim();
+      if (!v) return;
+      const d = document.createElement("div");
+      d.textContent = (state.user?.name || "You") + ": " + v;
+      document.getElementById("roomChat").appendChild(d);
+      inp.value = "";
+    }
+
+    function topUpCoins() { state.coins += 500; save(); toast("+500 Coins"); }
+    function withdrawPoints() {
+      if (state.points < 1000) return toast("Low points");
+      state.points -= 1000; save(); toast("Withdrawal requested");
+    }
+
+    function render() {
+      document.getElementById("authGate").classList.toggle("hidden", !!state.user);
+      const u = state.user || { name: "User", id: "84511842", photo: "" };
+      document.getElementById("meName").textContent = u.name;
+      document.getElementById("meId").textContent = "ID: " + u.id;
+      document.getElementById("meAvatar").innerHTML = u.photo ? `<img src="${u.photo}" alt="" />` : "👤";
+      document.getElementById("cFriends").textContent = state.friends;
+      document.getElementById("cFollowing").textContent = state.following;
+      document.getElementById("cFollowers").textContent = state.followers;
+      document.getElementById("coinVal").textContent = state.coins.toLocaleString();
+      document.getElementById("pointVal").textContent = state.points.toLocaleString();
+      renderLiveGrid();
+      renderPartyGrid();
+      renderSquare();
+      renderMessages();
+    }
+
+    render();
   </script>
 </body>
 </html>
